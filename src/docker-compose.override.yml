@@ -118,7 +118,7 @@ services:
         - ASPNETCORE_HTTPS_PORTS=8081
         - ASPNETCORE_Kestrel__Certificates__Default__Path=/home/app/.aspnet/https/Ordering.API.pfx
         - ASPNETCORE_Kestrel__Certificates__Default__Password=123456 
-        - ConnectionStrings__Database=Server=orderdb;Database=OrderingDb;User Id=sa;Password=P@ssw0rd123;TrustServerCertificate=True
+        - ConnectionStrings__Database=Server=orderdb;Database=OrderDb;User Id=sa;Password=P@ssw0rd123;TrustServerCertificate=True
         - MessageBroker__Host=amqp://ecommerce-mq:5672
         - MessageBroker__UserName=guest
         - MessageBroker__Password=guest
@@ -168,3 +168,20 @@ services:
          - ./ApiGateways/YarpApiGateway/appsettings.json:/app/appsettings.json
 
  
+
+    eshop.web:
+      environment:
+        - ASPNETCORE_ENVIRONMENT=Development
+        - ASPNETCORE_HTTP_PORTS=8080
+        - ASPNETCORE_HTTPS_PORTS=8081
+        - ASPNETCORE_Kestrel__Certificates__Default__Path=/home/app/.aspnet/https/EshopWebApp.pfx
+        - ASPNETCORE_Kestrel__Certificates__Default__Password=123456
+        - AppSettings__ApiGatewayUrl=http://yarpapigateway:8080
+      depends_on:
+        - yarpapigateway  
+      ports:
+        - "6005:8080"
+        - "6065:8081"
+      volumes:
+        - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+        - ${APPDATA}/ASP.NET/Https/EShop_WebApp_Cert:/home/app/.aspnet/https:ro

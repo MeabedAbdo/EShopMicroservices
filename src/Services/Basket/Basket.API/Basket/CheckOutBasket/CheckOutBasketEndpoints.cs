@@ -3,7 +3,7 @@ using Mapster;
 
 namespace Basket.API.Basket.CheckOutBasket
 {
-    public record CheckOutBasketRequest(CheckOutBasketDTO CheckOutBasketDto);
+    public record CheckOutBasketRequest(BasketCheckoutDto BasketCheckoutDto);
     public record CheckOutBasketResponse(bool Success);
     public class CheckOutBasketEndpoints : ICarterModule
     {

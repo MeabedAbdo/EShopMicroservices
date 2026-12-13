@@ -79,6 +79,16 @@ services:
       dockerfile: ApiGateways/YarpApiGateway/Dockerfile
     networks:
       APIGateway-network:
+      EshopWebApp-network:
+
+      
+  eshop.web:
+    image: ${DOCKER_REGISTRY-}eshopweb
+    build:
+      context: .
+      dockerfile: WebApps/Eshop.Web/Dockerfile
+    networks:
+        EshopWebApp-network:
 
 ####### Utilites #############
   adminer:
@@ -105,6 +115,7 @@ services:
   
 #############End Utilites##################
  
+
 
 
 secrets:
@@ -138,4 +149,6 @@ networks:
   sqldb-network:
     driver: bridge
   APIGateway-network:
+    driver: bridge
+  EshopWebApp-network:
     driver: bridge
