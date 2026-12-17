@@ -341,3 +341,5 @@ Secrets/
 /src/github_token.txt
 /src/basketDb_name.txt
 /src/postgres_basketDb
+
+/src/env.prod
