@@ -1,5 +1,5 @@
 services:
-
+######### microservices databases#########
   catalogdb:
     image: postgres:17-alpine
     networks:
@@ -17,6 +17,8 @@ services:
     networks:
         sqldb-network:
 
+#########End microservices databases#########
+
   distributedcache:
     image: redis
     networks:
@@ -29,7 +31,7 @@ services:
        discount_network:
        pg_network:
        messagebroker_network:
-
+########## Eshop Micoservices  #########
   catalog.api:
     image: ${DOCKER_REGISTRY-}catalogapi
     build:
@@ -72,6 +74,8 @@ services:
     networks:
           discount_network:
 
+
+
   yarpapigateway:
     image: ${DOCKER_REGISTRY-}yarpapigateway
     build:
@@ -81,7 +85,7 @@ services:
       APIGateway-network:
       EshopWebApp-network:
 
-      
+
   eshop.web:
     image: ${DOCKER_REGISTRY-}eshopweb
     build:
@@ -89,6 +93,8 @@ services:
       dockerfile: WebApps/Eshop.Web/Dockerfile
     networks:
         EshopWebApp-network:
+#########  End Eshop Micoservices #########
+
 
 ####### Utilites #############
   adminer:

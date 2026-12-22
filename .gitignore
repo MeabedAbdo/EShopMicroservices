@@ -343,3 +343,4 @@ Secrets/
 /src/postgres_basketDb
 
 /src/env.prod
+/src/env.dev

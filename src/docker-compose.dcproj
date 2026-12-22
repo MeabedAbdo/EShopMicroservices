@@ -10,8 +10,15 @@
     <DockerServiceName>catalog.api</DockerServiceName>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="env.dev" />
+    <None Include="env.prod" />
     <None Include="docker-compose.override.yml">
       <DependentUpon>docker-compose.yml</DependentUpon>
+    </None>
+    <None Include="docker-compose.prod.yml" />
+    <None Include=".env.prod" />
+    <None Include="docker-compose.prod.yml">
+      
     </None>
     <None Include="docker-compose.yml" />
     <None Include=".dockerignore" />

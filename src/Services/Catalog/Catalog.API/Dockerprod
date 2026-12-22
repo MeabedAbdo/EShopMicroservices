@@ -1,0 +1,42 @@
+# syntax=docker/dockerfile:1
+
+# Production image for Catalog.API. Build from the src folder:
+#   docker build -f Services/Catalog/Catalog.API/Dockerprod -t catalogapi .
+# If the private GitHub NuGet feed is needed, pass the token as a BuildKit secret:
+#   docker build --secret id=github_token,src=<path-to-token-file> -f Services/Catalog/Catalog.API/Dockerprod -t catalogapi .
+
+ARG BUILD_CONFIGURATION=Release
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+WORKDIR /app
+EXPOSE 8080
+USER $APP_UID
+
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+ARG BUILD_CONFIGURATION
+WORKDIR /src
+
+# Copy only the project files first so the restore layer is cached until dependencies change.
+COPY ["Services/Catalog/Catalog.API/Catalog.API.csproj", "Services/Catalog/Catalog.API/"]
+COPY ["Services/Catalog/Catalog.API/nuget.config", "Services/Catalog/Catalog.API/"]
+COPY ["BuildingBlocks/BuildingBlocks/BuildingBlocks.csproj", "BuildingBlocks/BuildingBlocks/"]
+
+# The token is read from the secret mount and passed as a NuGet credential environment variable,
+# so it is never written to an image layer.
+RUN --mount=type=secret,id=github_token,required=false \
+    if [ -f /run/secrets/github_token ]; then \
+        export NuGetPackageSourceCredentials_MeabedGitHub="Username=MeabedAbdo;Password=$(cat /run/secrets/github_token)"; \
+    fi; \
+    dotnet restore "Services/Catalog/Catalog.API/Catalog.API.csproj"
+
+COPY . .
+
+FROM build AS publish
+ARG BUILD_CONFIGURATION
+WORKDIR "/src/Services/Catalog/Catalog.API"
+RUN dotnet publish "Catalog.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish --no-restore /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "Catalog.API.dll"]

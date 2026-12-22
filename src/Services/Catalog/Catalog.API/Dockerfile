@@ -5,7 +5,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
-#EXPOSE 8081
+EXPOSE 8081
 
 
 # This stage is used to build the service project
@@ -15,9 +15,6 @@ WORKDIR /src
 COPY ["Services/Catalog/Catalog.API/Catalog.API.csproj", "Services/Catalog/Catalog.API/"]
 COPY ["BuildingBlocks/BuildingBlocks/BuildingBlocks.csproj", "BuildingBlocks/BuildingBlocks/"]
 
-#
-#RUN --mount=type=secret,id=github_token dotnet nuget add source https://nuget.pkg.github.com/MeabedAbdo/index.json --name MeabedGitHub  --username MeabedAbdo --password "$(cat /run/secrets/github_token)" --store-password-in-clear-text
-#
 COPY . .
 RUN dotnet restore "./Services/Catalog/Catalog.API/Catalog.API.csproj"
 
